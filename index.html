@@ -1285,11 +1285,11 @@
         para que todos los recuerdos queden reunidos en un solo lugar.
       </p>
 
-      <label class="f" for="quien">Tu nombre <span class="optional">(opcional)</span></label>
+      <label class="f" for="quien">Tu nombre <span class="optional"></span></label>
       <input type="text" id="quien" maxlength="30" autocomplete="given-name" placeholder="Ej. Tía Laura">
 
       <input type="file" id="file" accept="image/*" multiple>
-      <button class="btn" id="elegir" type="button">✧ Elegir fotografías</button>
+      <button class="btn" id="elegir" type="button">Elegir fotografías</button>
 
       <div class="grid" id="grid"></div>
       <div class="bar hide" id="bar"><i id="barfill"></i></div>
@@ -1373,7 +1373,7 @@ $('enviar').onclick = async () => {
 
   enviando = false; $('elegir').disabled = false; $('enviar').disabled = false;
   if (fallidas === 0) {
-    setMsg('¡Gracias! Se subieron ' + hechas + ' foto(s) 💜', 'ok');
+    setMsg('¡Gracias! Se subieron ' + hechas + ' foto(s) ', 'ok');
     $('enviar').classList.add('hide'); $('otras').classList.remove('hide');
   } else {
     setMsg(fallidas + ' foto(s) no se pudieron subir. Toca “Subir” para reintentar.', 'err');
