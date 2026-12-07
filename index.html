@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitación XV - Nightmare Before Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito+Sans:wght@400;600;700&family=Grenze+Gotisch:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#06060a;--ink:#f3efe0;--muted:#b9b4c8;--card:#14141f;--line:#3b2c48;--accent:#ff6c03;--accent-ink:#1c1c30;--gold:#ff6c03;--ok:#6fd29a;--err:#ff8a80;color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5;min-height:100vh;overflow-x:hidden}
+  #hero{position:relative;overflow:hidden;background:#1c1c30;height:430px}
+  #scene{position:absolute;left:50%;top:0;width:1900px;height:690px;margin-left:-950px;transform-origin:50% 0}
+  main{max-width:520px;margin:0 auto;padding:12px 20px calc(48px + env(safe-area-inset-bottom,0px))}
+  .xv{font-family:Creepster,Georgia,serif;font-size:6rem;line-height:.9;color:var(--accent);margin:0;text-align:center;text-shadow:0 0 18px rgba(255,108,3,.45)}
+  h1{font-family:Creepster,Georgia,serif;font-weight:400;font-size:2.2rem;letter-spacing:.03em;text-align:center;margin:6px 0 4px}
+  .fecha{text-align:center;color:var(--muted);margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  p.lead{margin:0 0 18px;text-align:center}
+  label.f{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+  input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0c14;color:var(--ink);font:inherit;margin-bottom:18px}
+  input[type=text]:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn{display:block;width:100%;padding:16px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+  .btn.sec{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-top:10px}
+  .btn[disabled]{opacity:.5;cursor:default}
+  input[type=file]{display:none}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+  .th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line)}
+  .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .th .st{position:absolute;inset:auto 0 0 0;font-size:.72rem;font-weight:700;text-align:center;padding:3px;background:rgba(0,0,0,.6);color:#fff}
+  .th.ok .st{background:rgba(47,125,79,.9)}.th.err .st{background:rgba(179,38,30,.92)}
+  .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:18px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  #msg{text-align:center;margin:14px 0 0;font-weight:600;min-height:1.5em}
+  #msg.ok{color:var(--ok)}#msg.err{color:var(--err)}
+  .hide{display:none}
+  .foot{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px}
+  @media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+
+
+  /* ===== Diseño Nightmare Before Christmas integrado ===== */
+.picture {
+  width: 1070px;
+  margin: 0 auto;
+  position: relative;
+  height: 510px;
+}
+
+/*Hills---------------------------------*/
+.hill {
+  width: 900px;
+  height: 200px;
+  position: absolute;
+  background-color: #06060a;
+  bottom: -100px;
+  left: -50px;
+  border-top-right-radius: 50%;
+  transform: rotate(10deg);
+}
+.hill-2 {
+  left: 650px;
+  transform: rotate(-10deg);
+  width: 1200px;
+  bottom: -70px;
+}
+.hill-3 {
+  left: auto;
+  right: -20px;
+  transform: rotate(-10deg);
+  width: 300px;
+  bottom: -45px;
+}
+
+/*Stars---------------------------------*/
+.star {
+  width: 5px;
+  height: 5px;
+  background-color: #c4c39b;
+  border-radius: 50%;
+  box-shadow: 0px 0px 5px #fff;
+  position: absolute;
+  animation: star-2 2s linear;
+  animation-iteration-count: infinite;
+}
+.star:nth-child(2n) {
+  animation: star-1 1s linear;
+  animation-iteration-count: infinite;
+}
+.star-1 {
+  top: 15px;
+  left: 20px;
+}
+.star-2 {
+  top: 90px;
+  left: 120px;
+}
+.star-3 {
+  top: 30px;
+  left: 110px;
+}
+.star-4 {
+  top: 280px;
+  left: 300px;
+}
+.star-5 {
+  top: 200px;
+  left: 45px;
+}
+.star-6 {
+  top: 150px;
+  left: 380px;
+}
+.star-7 {
+  top: 40px;
+  left: 250px;
+}
+.star-8 {
+  top: 50px;
+  left: 750px;
+}
+.star-9 {
+  top: 350px;
+  left: 710px;
+}
+.star-10 {
+  top: 360px;
+  right: 720px;
+}
+.star-11 {
+  top: 270px;
+  right: 520px;
+}
+.star-12 {
+  top: 80px;
+  right: 400px;
+}
+.star-13 {
+  top: 20px;
+  right: 600px;
+}
+.star-14 {
+  top: 120px;
+  right: 800px;
+}
+.star-15 {
+  top: 150px;
+  right: 80px;
+}
+.star-16 {
+  top: 160px;
+  right: 780px;
+}
+.star-17 {
+  top: 200px;
+  right: 170px;
+}
+.star-18 {
+  top: 300px;
+  right: 270px;
+}
+.star-19 {
+  top: 10px;
+  right: 150px;
+}
+
+/*Moon---------------------------------*/
+.moon {
+  border-radius: 50%;
+  width: 300px;
+  height: 300px;
+  background-color: #fff;
+  position: absolute;
+  left: 400px;
+  box-shadow: 0px 0px 5px #fff;
+}
+.moon-spot {
+  width: 15px;
+  height: 15px;
+  background-color: #e3e2c8;
+  border-radius: 50%;
+  box-shadow: 0px 0px 5px #dbdab8;
+  position: relative;
+}
+.spot-1 {
+  top: 100px;
+  left: 100px;
+}
+.spot-2 {
+  top: 60px;
+  left: 20px;
+  width: 30px;
+  height: 30px;
+}
+.spot-3 {
+  top: 150px;
+  left: 220px;
+  width: 30px;
+  height: 30px;
+}
+.spot-4 {
+  top: -10px;
+  left: 190px;
+  width: 20px;
+  height: 20px;
+}
+.spot-5 {
+  top: 150px;
+  left: 190px;
+  width: 20px;
+  height: 20px;
+}
+.spot-6 {
+  top: 120px;
+  left: 100px;
+  width: 40px;
+  height: 40px;
+}
+.spot-7 {
+  top: 20px;
+  left: 130px;
+  width: 25px;
+  height: 25px;
+}
+.spot-8 {
+  top: -20px;
+  left: 280px;
+}
+
+/*Crosses---------------------------------*/
+.cross * {
+  background-color: #06060a;
+}
+.cross-1 {
+  position: absolute;
+  right: 30px;
+  top: 250px;
+  transform: rotate(10deg);
+}
+.cross-stick__vertical-1 {
+  width: 20px;
+  height: 90px;
+  position: relative;
+}
+.cross-stick__horizontal-1 {
+  width: 70px;
+  height: 20px;
+  position: relative;
+  bottom: 70px;
+  right: 25px;
+}
+.cross-grave-1 {
+  width: 90px;
+  height: 70px;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  position: relative;
+  bottom: 25px;
+  right: 35px;
+}
+.cross-2 {
+  position: absolute;
+  right: 160px;
+  top: 280px;
+}
+.cross-stick__vertical-2 {
+  width: 15px;
+  height: 80px;
+  position: relative;
+}
+.cross-stick__horizontal-2 {
+  width: 60px;
+  height: 15px;
+  position: relative;
+  bottom: 60px;
+  right: 22px;
+}
+.cross-3 {
+  position: absolute;
+  right: 260px;
+  top: 235px;
+  transform: rotate(-7deg);
+}
+.cross-stick__vertical-3 {
+  width: 10px;
+  height: 90px;
+  position: relative;
+}
+.cross-stick__horizontal-3 {
+  width: 70px;
+  height: 10px;
+  position: relative;
+  bottom: 60px;
+  right: 30px;
+}
+.cross-circle-3 {
+  width: 40px;
+  height: 40px;
+  border: 10px solid #06060a;
+  border-radius: 50%;
+  position: relative;
+  bottom: 95px;
+  background: none;
+  right: 25px;
+}
+.cross-grave-3 {
+  width: 90px;
+  height: 70px;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  position: relative;
+  bottom: 75px;
+  right: 40px;
+}
+.cross-4 {
+  bottom: 95px;
+  right: 550px;
+  position: absolute;
+  transform: rotate(-10deg);
+}
+.cross-5 {
+  position: absolute;
+  top: 310px;
+  left: 200px;
+  transform: rotate(25deg);
+}
+.cross-stick__vertical-5 {
+  width: 20px;
+  height: 100px;
+}
+.cross-stick__horizontal-5 {
+  height: 20px;
+  width: 60px;
+  position: relative;
+  bottom: 80px;
+  right: 20px;
+}
+.cross-6 {
+  position: absolute;
+  top: 280px;
+  left: 50px;
+  transform: rotate(5deg);
+}
+.cross-stick__vertical-6 {
+  width: 10px;
+  height: 80px;
+}
+.cross-stick__horizontal-6 {
+  height: 10px;
+  width: 50px;
+  position: relative;
+  bottom: 60px;
+  right: 20px;
+}
+.cross-grave-6 {
+  border-top-right-radius: 50%;
+  border-top-left-radius: 50%;
+  width: 70px;
+  height: 50px;
+  position: relative;
+  bottom: 30px;
+  right: 30px;
+}
+
+/*Ghost---------------------------------*/
+.ghost {
+  width: 90px;
+  height: 150px;
+  background-color: rgba(255, 255, 255, .3);
+  position: absolute;
+  border-top-right-radius: 50%;
+  border-top-left-radius: 50%;
+}
+.ghost-1 {
+  transform: rotate(35deg);
+  left: 150px;
+  top: 150px;
+  animation: ghost-1 10s linear;
+  animation-iteration-count: infinite;
+}
+.ghost-2 {
+  transform: rotate(-25deg);
+  right: 150px;
+  top: 100px;
+  animation: ghost-2 8s linear;
+  animation-iteration-count: infinite;
+}
+.ghost-eye,
+.ghost-mouth {
+  border-radius: 50%;
+  width: 15px;
+  height: 25px;
+  background-color: #1c1c30;
+  position: absolute;
+  top: 30px;
+}
+.ghost-eye-1 {
+  left: 20px;
+}
+.ghost-eye-2 {
+  right: 20px;
+}
+.ghost-mouth {
+  height: 35px;
+  top: 60px;
+  left: 37px;
+}
+.ghost-triangle {
+  width: 0;
+  height: 0;
+  position: absolute;
+  border-right: 15px solid rgba(255, 255, 255, .3);
+  border-left: 15px solid rgba(255, 255, 255, .3);
+  border-bottom: 20px solid #1c1c30;
+  bottom: -20px;
+}
+.ghost-triangle-2 {
+  left: 30px;
+}
+.ghost-triangle-3 {
+  left: 60px;
+}
+
+/*Pumpkin---------------------------------*/
+.pumpkin {
+  width: 140px;
+  height: 100px;
+  background: linear-gradient(#ff540a 5%, #ff6c03 60%, #7d3313);
+  position: absolute;
+  border-radius: 45%;
+  top: 122px;
+  animation: pumpkin 5s linear;
+  animation-iteration-count: infinite;
+}
+.pumpkin-eye {
+  width: 40px;
+  height: 20px;
+  background-color: #6e3117;
+  border-bottom-right-radius: 50%;
+  border-bottom-left-radius: 50%;
+  border-top-right-radius: 2px;
+  border-top-left-radius: 2px;
+  position: relative;
+}
+.pumpkin-eye-left {
+  top: 30px;
+  left: 20px;
+  transform: rotate(40deg);
+}
+.pumpkin-eye-right {
+  top: 10px;
+  left: 80px;
+  transform: rotate(-40deg);
+}
+.pumpkin-tail {
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(#045917, #102615);
+  position: relative;
+  bottom: 57px;
+  left: 63px;
+  transform: rotate(10deg);
+  border-radius: 5px;
+}
+.pumpkin-mouth {
+  width: 100px;
+  height: 50px;
+  background-color: #6e3117;
+  border-radius: 50%;
+  position: absolute;
+  left: 20px;
+  top: 40px;
+}
+.pumpkin-mouth-helper {
+  width: 100px;
+  height: 40px;
+  background: #ff6c03;
+  border-radius: 50%;
+  position: relative;
+  bottom: 10px;
+}
+.pumpkin-tooth {
+  width: 10px;
+  height: 15px;
+  background: #ff6c03;
+  position: absolute;
+}
+.tooth-top-left {
+  bottom: 15px;
+  left: 20px;
+}
+.tooth-top-right {
+  bottom: 15px;
+  right: 20px;
+}
+.tooth-bottom {
+  height: 8px;
+  bottom: 0px;
+  left: 45px;
+}
+
+/*Snowman---------------------------------*/
+.snowman {
+  position: absolute;
+  right: 100px;
+  top: 85px;
+  animation: snowman 5s linear;
+  animation-iteration-count: infinite;
+}
+.snowman-ball {
+  width: 90px;
+  height: 80px;
+  background-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+}
+.ball-bottom {
+  top: 60px;
+}
+.ball-top {
+  width: 70px;
+  height: 65px;
+  top: 0px;
+  left: 9px;
+}
+.snowman-scarf {
+  width: 70px;
+  height: 40px;
+  top: 40px;
+  left: 9px;
+  background: repeating-linear-gradient(to right, #db1818 10%, #db1818 20%, #088514 20%, #088514 30%);
+}
+.snowman-scarf.bottom {
+  transform: rotate(90deg);
+  position: absolute;
+  top: 70px;
+  height: 30px;
+}
+.snowman-hat {
+  width: 65px;
+  height: 40px;
+  top: -15px;
+  left: 12px;
+  position: absolute;
+  background-color: black;
+  border-radius: 50%;
+}
+.cylinder {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  background-color: black;
+  top: -30px;
+  left: 12px;
+  border-top-left-radius: 30%;
+  border-top-right-radius: 30%;
+}
+.snowman-eye {
+  position: absolute;
+  background-color: black;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  top: 25px;
+}
+.snowman-eye-left {
+  left: 25px;
+}
+.snowman-eye-right {
+  left: 53px;
+}
+.snowman-nose {
+  width: 10px;
+  height: 20px;
+  background-color: #ff3b00;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  transform: rotate(100deg);
+  position: absolute;
+  top: 30px;
+  left: 45px;
+}
+
+/*Jack------------------------------------------------------*/
+.jack {
+  position: relative;
+  width: 300px;
+  height: 460px;
+  margin: 0 auto;
+}
+.shoulder {
+  width: 40px;
+  height: 270px;
+  background: repeating-linear-gradient(to right, #fff 0%, #fff 5%, #000 5%, #000 25%);
+  position: absolute;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 20%;
+  transform: rotate(45deg);
+  bottom: -50px;
+}
+.shoulder-left {
+  left: -35px;
+}
+.shoulder-right {
+  transform: rotate(-45deg) scale(-1, 1);
+  right: -35px;
+}
+.arm {
+  width: 40px;
+  height: 270px;
+  background: repeating-linear-gradient(to right, #fff 0%, #fff 5%, #000 5%, #000 25%);
+  position: absolute;
+  transform: rotate(-45deg);
+  bottom: -50px;
+}
+.arm-left {
+  left: -200px;
+  animation: arm-left 5s linear;
+  animation-iteration-count: infinite;
+}
+.arm-right {
+  transform: rotate(45deg) scale(-1, 1);
+  right: -200px;
+  animation: arm-right 5s linear;
+  animation-iteration-count: infinite;
+}
+.sleeve {
+  width: 40px;
+  height: 45px;
+  background-color: #fff;
+  position: relative;
+  border-top-left-radius: 20%;
+  border-top-right-radius: 20%;
+  bottom: 38px;
+  left: 5px;
+  border: 1px solid grey;
+}
+.sleeve-left {
+  transform: rotate(15deg);
+}
+.hand {
+  position: absolute;
+  top: -63px;
+}
+.hand-bones {
+  width: 25px;
+  height: 30px;
+  background-color: #fff;
+  position: absolute;
+  border-top-left-radius: 40%;
+  border-top-right-radius: 40%;
+  transform: rotate(15deg);
+  border: 1px solid grey;
+}
+.hand-bones.finger-7 {
+  width: 10px;
+  height: 40px;
+  transform: rotate(-40deg);
+  top: -32px;
+  left: 17px;
+}
+.hand-bones.finger-6 {
+  width: 9px;
+  height: 30px;
+  transform: rotate(-10deg);
+  top: -56px;
+  left: 3px;
+}
+.hand-bones.finger-5 {
+  width: 8px;
+  height: 20px;
+  top: -76px;
+  left: 4px;
+}
+.hand-bones.finger-4 {
+  width: 7px;
+  height: 16px;
+  top: -90px;
+  left: 12px;
+  transform: rotate(30deg);
+}
+.hand-bones.finger-3 {
+  width: 8px;
+  height: 25px;
+  transform: rotate(5deg);
+  top: -49px;
+  left: 8px;
+}
+.hand-bones.finger-2 {
+  width: 7px;
+  height: 20px;
+  transform: rotate(30deg);
+  top: -67px;
+  left: 16px;
+}
+.hand-bones.brush {
+  left: 21px;
+}
+.blazer {
+  width: 200px;
+  height: 250px;
+  position: absolute;
+  bottom: -50px;
+  background: repeating-linear-gradient(to top left, #fff 0%, #fff 1%, #000 1%, #000 5%);
+  left: 50px;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+}
+.collar {
+  width: 80px;
+  height: 120px;
+  background: repeating-linear-gradient(to top right, #fff 0%, #fff 2%, #000 2%, #000 10%);
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  transform: rotate(25deg);
+  position: absolute;
+  left: 40px;
+  bottom: 125px;
+  border: 1px solid grey;
+}
+.collar-right {
+  background: repeating-linear-gradient(to top left, #fff 0%, #fff 2%, #000 2%, #000 10%);
+  transform: rotate(335deg);
+  left: auto;
+  right: 40px;
+}
+.collar-bottom {
+  bottom: 65px;
+}
+.button {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border-radius: 50%;
+  border: 2px solid grey;
+  top: 210px;
+  left: 87px;
+}
+.neck {
+  width: 40px;
+  height: 80px;
+  background: linear-gradient(#fff 80%, grey 90%);
+  position: absolute;
+  top: 200px;
+  left: 130px;
+}
+.chest {
+  width: 100px;
+  height: 146px;
+  background: linear-gradient(grey 10%, #fff 30%);
+  position: absolute;
+  border-radius: 40%;
+  border-bottom-right-radius: 50%;
+  border-bottom-left-radius: 50%;
+  bottom: 32px;
+  left: 98px;
+  border: 2px solid grey;
+}
+.head {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #fff;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0px 5px #1c1c30;
+}
+.eyelids {
+  width: 68px;
+  height: 88px;
+  background-color: grey;
+  border-radius: 60%;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 50%;
+  position: absolute;
+  top: 50px;
+  left: 22px;
+  transform: rotate(10deg);
+  animation: eyelids 3s linear;
+  animation-iteration-count: infinite;
+}
+.eyelids-right {
+  left: auto;
+  right: 22px;
+  transform: rotate(-10deg);
+}
+.eye {
+  width: 60px;
+  height: 80px;
+  border-radius: 60%;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 50%;
+  background-color: black;
+  position: relative;
+  left: 4px;
+  top: 4px;
+  animation: eye 3s linear;
+  animation-iteration-count: infinite;
+}
+.nose {
+  width: 40px;
+  height: 20px;
+  position: absolute;
+  bottom: 40px;
+  left: 80px;
+}
+.nostril {
+  width: 8px;
+  height: 17px;
+  background-color: black;
+  border-radius: 60%;
+  border-bottom-left-radius: 40%;
+  border-bottom-right-radius: 40%;
+  transform: rotate(45deg);
+  position: relative;
+  left: 7px;
+}
+.nostril-right {
+  transform: rotate(315deg);
+  bottom: 17px;
+  left: 26px;
+}
+.mouth-bones {
+  width: 170px;
+  height: 100px;
+  border-radius: 46%;
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  background: repeating-linear-gradient(to left, #fff 0%, #fff 10%, #000 10%, #000 11%);
+}
+.mouth-bones-white {
+  width: 170px;
+  height: 100px;
+  border-radius: 46%;
+  background-color: #fff;
+  position: absolute;
+  top: -15px;
+  left: -3px;
+}
+.mouth {
+  width: 180px;
+  height: 100px;
+  border-radius: 46%;
+  border-bottom: 5px solid #000;
+  position: absolute;
+  bottom: 5px;
+  left: -5px;
+}
+
+.bat-wing {
+  height: 150px;
+  width: 60px;
+  position: absolute;
+  transform: rotate(80deg);
+  right: 25px;
+  bottom: 80px;
+}
+.bat-wing-right {
+  animation: bat-wing-right 5s linear;
+  animation-iteration-count: infinite;
+}
+.bat-wing-left {
+  left: 25px;
+  transform: rotate(280deg) scale(-1, 1);
+  animation: bat-wing-left 5s linear;
+  animation-iteration-count: infinite;
+}
+.wing {
+  width: 10px;
+  height: 100px;
+  border-top-right-radius: 50%;
+  border-top-left-radius: 50%;
+  background-color: #000;
+  position: absolute;
+  bottom: 0;
+}
+.wing-2 {
+  height: 150px;
+  transform: rotate(10deg);
+  left: 15px;
+}
+.wing-3 {
+  height: 150px;
+  transform: rotate(20deg);
+  left: 28px;
+}
+.bat-ears {
+  position: absolute;
+  bottom: 170px;
+  left: 142px;
+}
+.ear {
+  width: 15px;
+  height: 30px;
+  background-color: black;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  position: relative;
+  transform: rotate(45deg);
+  left: 20px;
+  top: 32px;
+  border: 1px solid grey;
+}
+.ear-right {
+  transform: rotate(315deg);
+  right: 20px;
+  left: auto;
+  top: auto;
+}
+.bat-head {
+  width: 40px;
+  height: 40px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 145px;
+  left: 130px;
+  border: 1px solid grey;
+}
+.bat-eye {
+  width: 7px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #fff;
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  transform: rotate(25deg);
+  animation: bat-eye 4s linear;
+  animation-iteration-count: infinite;
+}
+.bat-eye-right {
+  right: auto;
+  left: 8px;
+  transform: rotate(335deg);
+}
+
+.bottom-block {
+  position: absolute;
+  width: calc(100% + 43px);
+  height: 180px;
+  background-color: #06060a;
+  left: -10px;
+}
+.right-block {
+  position: absolute;
+  width: 130px;
+  height: 300px;
+  background-color: #06060a;
+  right: -35px;
+  bottom: -170px;
+  border-radius: 50%;
+}
+
+/*Coffin------------------------------------------------*/
+.coffin {
+  position: absolute;
+  bottom: -175px;
+  width: 1200px;
+  height: 180px;
+  background-color: #612d17;
+  left: 340px;
+}
+.coffin-right {
+  width: 70px;
+  height: 106px;
+  background-color: #06060a;
+  position: absolute;
+  transform: rotate(-49deg);
+  right: 342px;
+  bottom: -57px;
+}
+.coffin-left {
+  width: 70px;
+  height: 106px;
+  background-color: #06060a;
+  position: absolute;
+  transform: rotate(49deg);
+  left: 321px;
+  bottom: -57px;
+}
+.coffin-top {
+  width: calc(100% - 160px);
+  height: 70px;
+  background: linear-gradient(#521f09, #612d17 10%, #521f09 30%);
+  margin: 0 auto;
+}
+.coffin-center {
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(#331407, #240e05 90%);
+  border: 1px solid #000;
+  border-right: 0;
+  border-left: 0;
+}
+.coffin-bottom {
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(#521f09, #612d17 10%, #521f09 30%);
+}
+
+@keyframes eyelids {
+  0% {height: 88px; top: 50px}
+  5% {height: 18px; top: 105px}
+  10% {height: 88px; top: 50px}
+}
+@keyframes eye {
+  0% {height: 80px}
+  5% {height: 10px}
+  10% {height: 80px}
+}
+@keyframes bat-eye {
+  0% {height: 15px; top: 10px}
+  2% {height: 2px; top: 20px}
+  4% {height: 15px; top: 10px}
+}
+@keyframes bat-wing-right {
+  10% {transform: rotate(80deg); bottom: 80px}
+  12% {transform: rotate(75deg); bottom: 88px}
+  17% {transform: rotate(80deg); bottom: 80px}
+}
+@keyframes bat-wing-left {
+  10% {transform: rotate(280deg) scale(-1, 1); bottom: 80px}
+  12% {transform: rotate(285deg) scale(-1, 1); bottom: 88px}
+  17% {transform: rotate(280deg) scale(-1, 1); bottom: 80px}
+}
+@keyframes arm-left {
+  0% {transform: rotate(-45deg); bottom: -50px; left: -200px}
+  50% {transform: rotate(-55deg); bottom: -65px; left: -215px}
+  100% {transform: rotate(-45deg); bottom: -50px; left: -200px}
+}
+@keyframes arm-right {
+  0% {transform: rotate(55deg) scale(-1, 1); bottom: -65px; right: -215px}
+  50% {transform: rotate(45deg) scale(-1, 1); bottom: -50px; right: -200px}
+  100% {transform: rotate(55deg) scale(-1, 1); bottom: -65px; right: -215px}
+}
+@keyframes pumpkin {
+  0% {top: 122px; left: 0}
+  50% {top: 165px; left: -40px}
+  100% {top: 122px; left: 0}
+}
+@keyframes snowman {
+  0% {top: 128px; right: 60px}
+  50% {top: 85px; right: 100px}
+  100% {top: 128px; right: 60px}
+}
+@keyframes star-1 {
+  0% {box-shadow: 0px 0px 5px #fff}
+  50% {box-shadow: 0px 0px 8px #fff}
+  100% {box-shadow: 0px 0px 5px #fff}
+}
+@keyframes star-2 {
+  0% {box-shadow: 0px 0px 8px #fff}
+  50% {box-shadow: 0px 0px 5px #fff}
+  100% {box-shadow: 0px 0px 8px #fff}
+}
+@keyframes ghost-1 {
+  0% {top: 150px; left: 150px; transform: rotate(35deg)}
+  25% {top: 60px; left: 250px; transform: rotate(45deg)}
+  50% {top: 20px; left: 150px; transform: rotate(25deg)}
+  75% {top: 100px; left: 100px; transform: rotate(15deg)}
+  100% {top: 150px; left: 150px; transform: rotate(35deg)}
+}
+@keyframes ghost-2 {
+  0% {top: 100px; right: 150px; transform: rotate(-25deg)}
+  25% {top: 50px; right: 230px; transform: rotate(-5deg)}
+  50% {top: 40px; right: 130px; transform: rotate(-15deg)}
+  75% {top: 70px; right: 100px; transform: rotate(-35deg)}
+  100% {top: 100px; right: 150px; transform: rotate(-25deg)}
+}
+  /* ===== Fin del diseño integrado ===== */
+
+  /* ===== Composición unificada de la invitación ===== */
+  #hero { height: 640px; }
+  .invitation-wrap {
+    position: relative;
+    z-index: 5;
+    max-width: 620px;
+    margin: -145px auto 0;
+    padding: 0 18px calc(54px + env(safe-area-inset-bottom,0px));
+  }
+  .invitation-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 30px 24px;
+    border: 1px solid rgba(255,108,3,.5);
+    border-radius: 28px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,108,3,.10), transparent 45%),
+      linear-gradient(155deg, rgba(25,23,39,.98), rgba(8,8,15,.99));
+    box-shadow: 0 18px 65px rgba(0,0,0,.62), inset 0 0 35px rgba(255,108,3,.035);
+  }
+  .invitation-card:before, .invitation-card:after {
+    content: "✦";
+    position: absolute;
+    color: rgba(255,108,3,.65);
+    font-size: 20px;
+    top: 18px;
+  }
+  .invitation-card:before { left: 20px; }
+  .invitation-card:after { right: 20px; }
+  .invitation-heading { text-align:center; }
+  .eyebrow {
+    margin: 0 0 8px;
+    color: #d5c5b4;
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: .72rem;
+    font-weight: 700;
+  }
+  .xv {
+    font-size: clamp(4.5rem, 16vw, 6rem);
+    margin: 0;
+    line-height: .92;
+  }
+  .invitation-card h1 {
+    font-size: clamp(2rem, 7vw, 2.7rem);
+    margin: 10px 0 6px;
+    color: #f7eee0;
+  }
+  .fecha { margin: 0 0 15px; color: #ffb16e; font-weight:700; }
+  .invite-copy {
+    max-width: 440px;
+    margin: 0 auto 22px;
+    color: #d8d2df;
+    font-size: .98rem;
+  }
+  .event-details {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 0;
+    margin: 0 0 18px;
+    border-top: 1px solid rgba(255,108,3,.25);
+    border-bottom: 1px solid rgba(255,108,3,.25);
+  }
+  .detail {
+    flex: 1;
+    min-width: 0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap: 3px;
+  }
+  .detail-symbol { color:#ff8b35; font-size:1.35rem; line-height:1.2; }
+  .detail-label { color:#b9b4c8; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+  .detail-value { color:#f3efe0; font-weight:700; font-size:.92rem; }
+  .upload-section { margin-top: 4px; }
+  .section-divider {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#ff9a4d;
+    font-family:Creepster,Georgia,serif;
+    font-size:1.55rem;
+    text-align:center;
+    margin: 6px 0 10px;
+  }
+  .section-divider:before,.section-divider:after {
+    content:"";
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg,transparent,rgba(255,108,3,.65));
+  }
+  .section-divider:after { transform:scaleX(-1); }
+  p.lead { color:#d8d2df; font-size:.92rem; margin:0 0 16px; }
+  label.f { color:#f3efe0; }
+  .optional { color:#a9a2b5; font-weight:400; }
+  input[type=text] { margin-bottom:14px; }
+  .btn { box-shadow:0 5px 18px rgba(255,108,3,.16); }
+  .btn.sec { box-shadow:none; }
+  .foot { color:#a9a2b5; font-size:.78rem; margin:20px 0 0; }
+  @media (max-width:560px) {
+    .invitation-wrap { margin-top:-105px; padding-left:12px; padding-right:12px; }
+    .invitation-card { padding:26px 18px 20px; border-radius:22px; }
+    .event-details { gap:8px; }
+    .detail-label { font-size:.65rem; }
+    .detail-value { font-size:.82rem; }
+  }
+  /* ===== Fin de la composición unificada ===== */
+
+
+  /* Tipografía especial para Alondra Jazmin: gótica, elegante y legible */
+  .eyebrow {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: .9rem;
+    letter-spacing: .24em;
+    color: #e7c8a8;
+  }
+  .xv {
+    font-family: "Grenze Gotisch", "Cormorant Garamond", serif;
+    font-weight: 600;
+    letter-spacing: .035em;
+    text-shadow: 0 0 12px rgba(255,108,3,.35), 0 0 28px rgba(255,108,3,.18);
+  }
+  .invitation-card h1 {
+    font-family: "Grenze Gotisch", "Cormorant Garamond", serif;
+    font-weight: 600;
+    letter-spacing: .025em;
+    color: #f4e8d8;
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+  }
+  .fecha, .invite-copy, .detail-value, p.lead, .foot {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+  .fecha {
+    font-size: 1.25rem;
+    letter-spacing: .04em;
+    color: #ffb16e;
+  }
+  .invite-copy {
+    font-size: 1.18rem;
+    line-height: 1.45;
+    color: #e0d7df;
+  }
+  .detail-value { font-size: 1.12rem; }
+  .section-divider {
+    font-family: "Grenze Gotisch", Georgia, serif;
+    font-size: 1.75rem;
+    letter-spacing: .025em;
+  }
+  p.lead { font-size: 1.08rem; line-height: 1.4; }
+  .foot { font-size: .98rem; }
+
+</style>
+</head>
+<body>
+<div id="hero" aria-hidden="true"><div id="scene">
+<div class="hill"></div><div class="hill hill-2"></div><div class="hill hill-3"></div>
+<div class="star star-1"></div><div class="star star-2"></div><div class="star star-3"></div><div class="star star-4"></div><div class="star star-5"></div><div class="star star-6"></div><div class="star star-7"></div><div class="star star-8"></div><div class="star star-9"></div><div class="star star-10"></div><div class="star star-11"></div><div class="star star-12"></div><div class="star star-13"></div><div class="star star-14"></div><div class="star star-15"></div><div class="star star-16"></div><div class="star star-17"></div><div class="star star-18"></div><div class="star star-19"></div>
+<div class="moon"><div class="moon-spot spot-1"></div><div class="moon-spot spot-2"></div><div class="moon-spot spot-3"></div><div class="moon-spot spot-4"></div><div class="moon-spot spot-5"></div><div class="moon-spot spot-6"></div><div class="moon-spot spot-7"></div><div class="moon-spot spot-8"></div></div>
+<div class="cross cross-1"><div class="cross-stick__vertical-1"></div><div class="cross-stick__horizontal-1"></div><div class="cross-grave-1"></div></div><div class="cross cross-2"><div class="cross-stick__vertical-2"></div><div class="cross-stick__horizontal-2"></div></div><div class="cross cross-3"><div class="cross-stick__vertical-3"></div><div class="cross-stick__horizontal-3"></div><div class="cross-circle-3"></div><div class="cross-grave-3"></div></div><div class="cross cross-4"><div class="cross-stick__vertical-4"></div><div class="cross-stick__horizontal-4"></div><div class="cross-grave-4"></div></div><div class="cross cross-5"><div class="cross-stick__vertical-5"></div><div class="cross-stick__horizontal-5"></div></div><div class="cross cross-6"><div class="cross-stick__vertical-6"></div><div class="cross-stick__horizontal-6"></div><div class="cross-grave-6"></div></div>
+<div class="ghost ghost-1"><div class="ghost-eye ghost-eye-1"></div><div class="ghost-eye ghost-eye-2"></div><div class="ghost-mouth"></div><div class="ghost-triangle ghost-triangle-1"></div><div class="ghost-triangle ghost-triangle-2"></div><div class="ghost-triangle ghost-triangle-3"></div></div><div class="ghost ghost-2"><div class="ghost-eye ghost-eye-1"></div><div class="ghost-eye ghost-eye-2"></div><div class="ghost-mouth"></div><div class="ghost-triangle ghost-triangle-1"></div><div class="ghost-triangle ghost-triangle-2"></div><div class="ghost-triangle ghost-triangle-3"></div></div>
+<div class="picture">
+<div class="pumpkin"><div class="pumpkin-mouth"><div class="pumpkin-mouth-helper"></div><div class="pumpkin-tooth tooth-top-left"></div><div class="pumpkin-tooth tooth-top-right"></div><div class="pumpkin-tooth tooth-bottom"></div></div><div class="pumpkin-eye pumpkin-eye-left"></div><div class="pumpkin-eye pumpkin-eye-right"></div><div class="pumpkin-tail"></div></div>
+<div class="snowman"><div class="snowman-ball ball-bottom"></div><div class="snowman-scarf bottom"></div><div class="snowman-ball snowman-scarf"></div><div class="snowman-ball ball-top"></div><div class="snowman-hat"><div class="cylinder"></div></div><div class="snowman-eye snowman-eye-left"></div><div class="snowman-eye snowman-eye-right"></div><div class="snowman-nose"></div></div>
+<div class="jack"><div class="shoulder shoulder-left"></div><div class="shoulder shoulder-right"></div>
+<div class="arm arm-left"><div class="hand hand-left"><div class="hand-bones finger-4"></div><div class="hand-bones finger-5"></div><div class="hand-bones finger-6"></div><div class="hand-bones finger-2"></div><div class="hand-bones finger-3"></div><div class="hand-bones finger-7"></div><div class="hand-bones brush"></div></div><div class="sleeve sleeve-left"></div></div><div class="arm arm-right"><div class="hand hand-left"><div class="hand-bones finger-4"></div><div class="hand-bones finger-5"></div><div class="hand-bones finger-6"></div><div class="hand-bones finger-2"></div><div class="hand-bones finger-3"></div><div class="hand-bones finger-7"></div><div class="hand-bones brush"></div></div><div class="sleeve sleeve-left"></div></div>
+<div class="blazer"><div class="collar"></div><div class="collar collar-right"></div><div class="collar collar-bottom"></div><div class="collar collar-right collar-bottom"></div><div class="button"></div></div>
+<div class="chest"></div><div class="neck"></div>
+<div class="head"><div class="mouth-bones"><div class="mouth-bones-white"></div><div class="mouth"></div></div><div class="eyelids"><div class="eye"></div></div><div class="eyelids eyelids-right"><div class="eye"></div></div><div class="nose"><div class="nostril"></div><div class="nostril nostril-right"></div></div></div>
+<div class="bat"><div class="bat-wing bat-wing-right"><div class="wing wing-1"></div><div class="wing wing-2"></div><div class="wing wing-3"></div></div><div class="bat-wing bat-wing-left"><div class="wing wing-1"></div><div class="wing wing-2"></div><div class="wing wing-3"></div></div><div class="bat-ears"><div class="ear"></div><div class="ear ear-right"></div></div><div class="bat-head"><div class="bat-eye"></div><div class="bat-eye bat-eye-right"></div></div></div>
+</div></div>
+<div class="bottom-block"></div><div class="right-block"></div>
+<div class="coffin"><div class="coffin-top"></div><div class="coffin-center"></div><div class="coffin-bottom"></div></div>
+<div class="coffin-right"></div><div class="coffin-left"></div>
+</div></div>
+<main class="invitation-wrap">
+  <section class="invitation-card">
+    <div class="invitation-heading">
+      <p class="eyebrow">Una noche para recordar</p>
+      <p class="xv" aria-hidden="true">XV</p>
+      <h1 id="titulo">Los XV de Nombre</h1>
+      <p class="fecha" id="fecha">Fecha del evento</p>
+      <p class="invite-copy">
+        Hay momentos que se vuelven recuerdos para toda la vida.
+        Me encantará que formes parte de esta noche tan especial.
+      </p>
+    </div>
+
+    <div class="event-details">
+      <div class="detail">
+        <span class="detail-symbol">☾</span>
+        <span class="detail-label">Una noche especial</span>
+        <span class="detail-value" id="fechaDetalle">Fecha del evento</span>
+      </div>
+      <div class="detail">
+        <span class="detail-symbol">✦</span>
+        <span class="detail-label">Celebremos juntos</span>
+        <span class="detail-value">¡Te esperamos!</span>
+      </div>
+    </div>
+
+    <div class="upload-section">
+      <div class="section-divider"><span>Comparte los recuerdos</span></div>
+      <p class="lead">
+        Ayúdanos a guardar cada momento. Sube aquí las fotografías que tomes durante la fiesta
+        para que todos los recuerdos queden reunidos en un solo lugar.
+      </p>
+
+      <label class="f" for="quien">Tu nombre <span class="optional">(opcional)</span></label>
+      <input type="text" id="quien" maxlength="30" autocomplete="given-name" placeholder="Ej. Tía Laura">
+
+      <input type="file" id="file" accept="image/*" multiple>
+      <button class="btn" id="elegir" type="button">✧ Elegir fotografías</button>
+
+      <div class="grid" id="grid"></div>
+      <div class="bar hide" id="bar"><i id="barfill"></i></div>
+      <p id="msg" role="status" aria-live="polite"></p>
+
+      <button class="btn hide" id="enviar" type="button">Subir fotos</button>
+      <button class="btn sec hide" id="otras" type="button">Subir más fotos</button>
+    </div>
+
+    <p class="foot">Con cariño, esperamos compartir esta noche contigo. · Álbum privado de la familia.</p>
+  </section>
+</main>
+
+<script>
+/* ====== CONFIGURACIÓN: edita estas 3 líneas ====== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx10QECXq1GHgTZSRCH7Cj1iTx97P_aEwjPIbQpBgzPy2khHMBYRlo7Be3OeeDcvrln9Q/exec';   // termina en /exec
+const NOMBRE   = 'Alondra Jazmin';                                 // nombre de la quinceañera
+const FECHA    = 'Sábado 00 de mes de 2026';               // fecha del evento
+/* ================================================= */
+
+function ajustar(){const s=Math.min(1,Math.max(.62,innerWidth/1900));
+  document.getElementById('scene').style.transform='scale('+s+')';
+  document.getElementById('hero').style.height=Math.round(640*s)+'px';}
+ajustar(); addEventListener('resize',ajustar);
+document.getElementById('titulo').textContent = 'Los XV de ' + NOMBRE;
+document.getElementById('fecha').textContent = FECHA;
+document.getElementById('fechaDetalle').textContent = FECHA;
+
+const $ = id => document.getElementById(id);
+const fileInput = $('file'), grid = $('grid'), msg = $('msg');
+let items = [];       // {file, el}
+let enviando = false;
+
+$('elegir').onclick = () => fileInput.click();
+$('otras').onclick = () => { reset(); fileInput.click(); };
+
+fileInput.onchange = () => {
+  const nuevos = Array.from(fileInput.files).filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+  fileInput.value = '';
+  nuevos.forEach(f => {
+    const el = document.createElement('div');
+    el.className = 'th';
+    const img = new Image();
+    img.alt = '';
+    img.src = URL.createObjectURL(f);
+    const st = document.createElement('div'); st.className = 'st'; st.textContent = 'Lista';
+    el.append(img, st);
+    grid.appendChild(el);
+    items.push({ file: f, el, st, done: false });
+  });
+  if (items.length) {
+    $('enviar').classList.remove('hide');
+    $('enviar').textContent = 'Subir ' + items.filter(i => !i.done).length + ' foto(s)';
+    setMsg('', '');
+  }
+};
+
+$('enviar').onclick = async () => {
+  if (enviando) return;
+  if (ENDPOINT.startsWith('PEGA_')) { setMsg('Falta configurar la dirección de subida.', 'err'); return; }
+  enviando = true;
+  $('enviar').disabled = true; $('elegir').disabled = true;
+  const pendientes = items.filter(i => !i.done);
+  const total = pendientes.length;
+  $('bar').classList.remove('hide');
+  let hechas = 0, fallidas = 0;
+  setMsg('Subiendo… no cierres esta página', '');
+
+  for (const it of pendientes) {
+    it.st.textContent = 'Subiendo…';
+    try {
+      const { base64 } = await comprimir(it.file);
+      await subir(base64, $('quien').value.trim());
+      it.done = true; it.el.classList.remove('err'); it.el.classList.add('ok'); it.st.textContent = '¡Lista!';
+      hechas++;
+    } catch (e) {
+      fallidas++; it.el.classList.add('err'); it.st.textContent = 'Error';
+    }
+    $('barfill').style.width = Math.round(((hechas + fallidas) / total) * 100) + '%';
+  }
+
+  enviando = false; $('elegir').disabled = false; $('enviar').disabled = false;
+  if (fallidas === 0) {
+    setMsg('¡Gracias! Se subieron ' + hechas + ' foto(s) 💜', 'ok');
+    $('enviar').classList.add('hide'); $('otras').classList.remove('hide');
+  } else {
+    setMsg(fallidas + ' foto(s) no se pudieron subir. Toca “Subir” para reintentar.', 'err');
+    $('enviar').textContent = 'Reintentar ' + fallidas + ' foto(s)';
+  }
+};
+
+function reset() {
+  items = []; grid.innerHTML = ''; $('bar').classList.add('hide'); $('barfill').style.width = '0';
+  $('otras').classList.add('hide'); $('enviar').classList.add('hide'); setMsg('', '');
+}
+function setMsg(t, c) { msg.textContent = t; msg.className = c; }
+
+// Reduce la foto (máx. 2400 px) para que suba rápido sin perder calidad visible
+async function comprimir(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const MAX = 2400, esc = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * esc); c.height = Math.round(bmp.height * esc);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+  const base64 = await new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result.split(',')[1]);
+    fr.onerror = rej; fr.readAsDataURL(blob);
+  });
+  return { base64 };
+}
+
+async function subir(base64, guest, intento = 1) {
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // evita bloqueos CORS
+      body: JSON.stringify({ data: base64, type: 'image/jpeg', guest })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'fallo');
+  } catch (e) {
+    if (intento < 3) { await new Promise(r => setTimeout(r, 1200 * intento)); return subir(base64, guest, intento + 1); }
+    throw e;
+  }
+}
+</script>
+</body>
+</html>
